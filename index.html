@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Trust Inspector — Is this agentic website safe to call?</title>
+  <meta name="description" content="Check whether a published agentic website conforms to the open agentic web spec before your agent calls it.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Agent Trust Inspector</h1>
+    <p>Anyone can publish an agent network on the open agentic web. Before your
+       agent calls another site's agent, check whether that site conforms to
+       the spec — and what it can do. Inspection reads only public files and
+       needs no API key.</p>
+
+    <section aria-labelledby="inspect-h">
+      <h2 id="inspect-h">Inspect a site</h2>
+      <label>Agentic website URL
+        <input id="target-url" type="url" placeholder="https://example.org/" size="40">
+      </label>
+      <button id="inspect-btn" type="button">Inspect</button>
+      <div id="report" role="status"></div>
+      <h3>What is checked</h3>
+      <ul id="checklist"></ul>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Agent Trust Inspector</h2>
+      <p>The assistant can inspect a site for you, explain the findings, and
+         walk you through making your own agentic site conforming.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Inspection itself is read-only and changes nothing on any site.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the inspector above.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Built for the Open Agentic Web Challenge. The validator
+         (<code>validator.js</code>) is dependency-free and reusable. Browser
+         runtime: the official reference runtime from
+         cognizant-ai-labs/agentic-web, Apache-2.0, copied unchanged.</p>
+    </footer>
+  </main>
+</body>
+</html>

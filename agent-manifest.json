@@ -1,0 +1,80 @@
+{
+  "actions": {
+    "agentTools": [
+      "get_site_state",
+      "inspect_site",
+      "get_checklist"
+    ],
+    "bridge": "./bridge/action-bridge.html",
+    "module": "./site-actions.js",
+    "version": 1
+  },
+  "agent_mcp": {
+    "available": false,
+    "front_man": "trust_guide",
+    "network": "trust_inspector",
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "allowed_peers": [],
+  "brand": "Agent Trust Inspector Assistant",
+  "deployment": {
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "mode": "static",
+    "public_mcp_facade": false,
+    "self_contained_runtime": true
+  },
+  "linking": {
+    "exports": [
+      {
+        "aliases": [
+          "trust_inspector",
+          "trust_guide"
+        ],
+        "front_man": "trust_guide",
+        "network": "trust_inspector",
+        "url": "trust_inspector"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    },
+    "protocol": "nsdeploy-link/v1"
+  },
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "networks": [
+    {
+      "description": "Check whether a published agentic website conforms to the open agentic web spec before your agent calls it.",
+      "front_man": "trust_guide",
+      "hocon": "./trust_inspector.network.json",
+      "name": "trust_inspector",
+      "sample_queries": [
+        "What does this inspector check?",
+        "Is https://example.org/ safe for my agent to call?",
+        "How do I make my own agentic site conforming?",
+        "Book a hotel for me."
+      ],
+      "tags": [
+        "agentified-website",
+        "conformance",
+        "trust",
+        "validator"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no partner sites. Other agent sites may call this network through the bridge; the shared actions are public reads only."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  }
+}

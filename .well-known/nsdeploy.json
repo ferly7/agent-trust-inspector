@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "trust_inspector",
+        "trust_guide"
+      ],
+      "front_man": "trust_guide",
+      "network": "trust_inspector",
+      "url": "trust_inspector"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
